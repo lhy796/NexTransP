@@ -13,4 +13,9 @@
 
 ## 열린 질문
 
+### Q-1 (task 3) 로컬 MySQL을 무엇으로 띄울지
+- 상황: 개발 PC(A)에 Docker가 설치되어 있지 않음. 3번 태스크는 `docker compose up -d`를 전제로 함
+- 선택지: (1) Docker Desktop 설치 후 그대로 진행 (권장, 두 사람이 같은 DB 버전) (2) MySQL 8을 PC에 직접 설치하고 `docker-compose.yml`은 B용으로만 유지
+- 답: (사람 결정 대기)
+
 ## 해결됨

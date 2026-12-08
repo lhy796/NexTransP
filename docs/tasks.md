@@ -23,9 +23,9 @@
   - 완료 기준: 각자 로컬 `.env`에 키 입력 완료 (저장소에는 올리지 않음)
   - 확인: 수동 확인. 승인이 늦어지는 API는 `docs/questions.md`에 기록
 
-- [ ] 2. 백엔드 뼈대 — A / Claude / 1일차
+- [x] 2. 백엔드 뼈대 — A / Claude / 1일차
   - 파일: `backend/` (Maven Wrapper, `pom.xml`, `OnTimeApplication.java`, `application.yml`), `common/`
-  - 내용: Spring Boot 3 + Java 21. 의존성: web, validation, mybatis-spring-boot-starter, mysql-connector-j, lombok, caffeine, spring-boot-starter-test. `GET /api/health` → `{"status":"UP"}`. 공통 응답·예외 처리
+  - 내용: Spring Boot 4.0.10 + Java 21 (Spring Initializr 생성). 의존성: webmvc, validation, mybatis-spring-boot-starter 4.0.1, mysql-connector-j, lombok, cache + caffeine. `GET /api/health` → `{"status":"UP"}`. 공통 오류 응답(`ErrorResponse`)과 `GlobalExceptionHandler`
   - 완료 기준: health 엔드포인트 테스트 통과
   - 확인: `cd backend; .\mvnw test`
 

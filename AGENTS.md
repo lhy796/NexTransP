@@ -40,13 +40,15 @@
 - API 키·비밀번호는 코드에 쓰지 않는다. 환경변수로 읽고, 새 키가 필요하면 `.env.example`에 이름만 추가한다.
 - 외부 API(TAGO·ODsay·카카오 REST·AI)는 **백엔드에서만** 호출한다. 프론트에서 직접 호출하는 것은 카카오맵 JS SDK(도메인 제한된 JS 키)뿐이다.
 
-### 백엔드 (Java 21 · Spring Boot 3.x · Maven · MyBatis · MySQL 8)
+### 백엔드 (Java 21 · Spring Boot 4.0.x · Maven · MyBatis · MySQL 8)
 - 패키지 루트: `com.ontime`. 기능별 패키지(`stop`, `collector`, `reliability` …) 안에 `controller / service / mapper / dto`를 둔다.
 - DB 접근은 **MyBatis만** 사용한다. JPA 금지. 매퍼 XML은 `src/main/resources/mapper/`에 두고, `map-underscore-to-camel-case: true`.
 - 스키마는 `backend/src/main/resources/schema.sql` 한 파일로 관리한다. 테이블·컬럼은 `snake_case`.
 - 클래스 `PascalCase`, 메서드·변수 `camelCase`. 요청/응답 DTO는 `XxxRequest` / `XxxResponse`, 매퍼는 `XxxMapper`.
 - Lombok 허용 (`@Getter`, `@Builder`, `@RequiredArgsConstructor` 위주. `@Data` 지양).
 - 외부 API 클라이언트는 Spring `RestClient`를 사용한다.
+- 성공 응답은 DTO를 그대로 반환한다. 오류는 `BusinessException`을 던지고, `GlobalExceptionHandler`가 `ErrorResponse(code, message)`로 바꾼다. 컨트롤러에서 직접 try-catch로 오류 응답을 만들지 않는다.
+- Spring Boot 4는 Jackson 3(`tools.jackson.*`)을 쓴다. `com.fasterxml.jackson.databind` 예제 코드를 그대로 쓰지 않는다. (어노테이션 `com.fasterxml.jackson.annotation.*`은 그대로 사용 가능)
 - 시간은 `Asia/Seoul` 기준, Java에서는 `LocalDateTime`/`ZonedDateTime` 사용.
 - 테스트는 **실제 외부 API를 호출하지 않는다.** 실제 응답을 저장한 `src/test/resources/fixtures/**.json`과 `MockRestServiceServer`(또는 Mockito)로 테스트한다.
 
