@@ -30,10 +30,11 @@
   - 확인: `cd backend; .\mvnw test`
 
 - [ ] 3. DB 구성 — A / Codex / 1일차
-  - 파일: `docker-compose.yml`, `.env.example`, `backend/src/main/resources/schema.sql`, `application.yml`
-  - 내용: MySQL 8 컨테이너. architecture.md 5장 테이블 중 `city, stop, route, route_stop, arrival_snapshot, vehicle_position, pass_event, mismatch_event, reliability_stat` 생성. DB 접속 정보는 환경변수
+  - 사전 준비(사람): 로컬 MySQL 8에 `scripts/create-local-db.sql` 실행 → `ontime` DB·계정 생성
+  - 파일: `.env.example`, `backend/src/main/resources/schema.sql`, `application.yml`
+  - 내용: architecture.md 5장 테이블 중 `city, stop, route, route_stop, arrival_snapshot, vehicle_position, pass_event, mismatch_event, reliability_stat` 생성. `CREATE TABLE IF NOT EXISTS`로 작성하고 `spring.sql.init.mode: always`. DB 접속 정보는 환경변수(기본값은 `application.yml` 참고)
   - 완료 기준: 앱 실행 시 테이블이 생성되고, 테이블 존재 확인 테스트 통과
-  - 확인: `docker compose up -d; cd backend; .\mvnw test -Dtest=SchemaTest`
+  - 확인: `cd backend; .\mvnw test -Dtest=SchemaTest`
 
 - [ ] 4. 프론트 뼈대 — B / Claude / 1일차
   - 파일: `frontend/` (Vite + Vue 3, vue-router, pinia, axios, vitest)

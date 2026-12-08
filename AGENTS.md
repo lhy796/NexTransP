@@ -61,7 +61,7 @@
 ## 명령어 (Windows PowerShell 기준)
 | 목적 | 명령어 |
 |---|---|
-| DB 실행 | `docker compose up -d` (프로젝트 루트) |
+| DB 준비 (최초 1회) | `mysql -u root -p -e "source scripts/create-local-db.sql"` (프로젝트 루트에서) (로컬 MySQL 8, 서비스 실행 중이어야 함) |
 | 백엔드 실행 | `cd backend; .\mvnw spring-boot:run` |
 | 백엔드 테스트 (전체) | `cd backend; .\mvnw test` |
 | 백엔드 테스트 (일부) | `cd backend; .\mvnw test -Dtest=클래스명*` |

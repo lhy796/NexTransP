@@ -46,7 +46,7 @@
 | **환경변수 / `.env`로 API 키 관리** | 공공데이터·길찾기·지도·AI 키가 여러 개. 저장소에 절대 올리지 않음 | 필수 |
 | **JUnit 5 + Mockito, Vitest** | 태스크별 "확인 명령어"의 기반 | 필수 |
 | **`schema.sql` 한 파일로 스키마 관리** | Flyway 대신 단순하게. 스키마 변경은 이 파일만 고친다 | 필수 |
-| **Docker Compose (MySQL)** | 로컬 DB를 명령 하나로 띄움. 둘 다 같은 DB 버전 사용 | 권장 |
+| **로컬 MySQL 8 + `scripts/create-local-db.sql`** | Docker 없이 각자 PC의 MySQL 사용. DB·계정 생성 스크립트 공유 | 필수 |
 
 ## 3. 외부 데이터 소스 (조사 필요)
 > 아래는 후보 목록이다. 실제 제공 항목, 지역 범위, 호출 한도는 **태스크 0(데이터 소스 조사)**에서 확인 후 이 표를 갱신한다.
@@ -68,7 +68,7 @@ OnTime/
 ├── backend/         Spring Boot (Maven)
 ├── frontend/        Vue 3 (Vite)
 ├── docs/
-├── docker-compose.yml
+├── scripts/         로컬 DB 생성 스크립트
 └── .env.example
 ```
 ```
