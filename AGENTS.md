@@ -34,15 +34,36 @@
 - 설계를 바꾸면 `docs/architecture.md`의 "결정 기록"에 이유를 남긴다.
 
 ## 코드 규칙
-<!-- 기술 스택이 정해지면 Claude가 채운다 -->
-- 언어 / 런타임: (미정)
-- 포맷터 / 린터: (미정)
-- 네이밍 규칙: (미정)
-- 금지 사항: (미정)
 
-## 명령어
-<!-- 기술 스택이 정해지면 Claude가 채운다 -->
-- 설치: (미정)
-- 개발 서버: (미정)
-- 테스트: (미정)
-- 린트: (미정)
+### 공통
+- 백엔드는 `backend/`, 프론트는 `frontend/`. 서로의 폴더를 한 태스크에서 함께 고치지 않는다. (통합 태스크 제외)
+- API 키·비밀번호는 코드에 쓰지 않는다. 환경변수로 읽고, 새 키가 필요하면 `.env.example`에 이름만 추가한다.
+- 외부 API(TAGO·ODsay·카카오 REST·AI)는 **백엔드에서만** 호출한다. 프론트에서 직접 호출하는 것은 카카오맵 JS SDK(도메인 제한된 JS 키)뿐이다.
+
+### 백엔드 (Java 21 · Spring Boot 3.x · Maven · MyBatis · MySQL 8)
+- 패키지 루트: `com.ontime`. 기능별 패키지(`stop`, `collector`, `reliability` …) 안에 `controller / service / mapper / dto`를 둔다.
+- DB 접근은 **MyBatis만** 사용한다. JPA 금지. 매퍼 XML은 `src/main/resources/mapper/`에 두고, `map-underscore-to-camel-case: true`.
+- 스키마는 `backend/src/main/resources/schema.sql` 한 파일로 관리한다. 테이블·컬럼은 `snake_case`.
+- 클래스 `PascalCase`, 메서드·변수 `camelCase`. 요청/응답 DTO는 `XxxRequest` / `XxxResponse`, 매퍼는 `XxxMapper`.
+- Lombok 허용 (`@Getter`, `@Builder`, `@RequiredArgsConstructor` 위주. `@Data` 지양).
+- 외부 API 클라이언트는 Spring `RestClient`를 사용한다.
+- 시간은 `Asia/Seoul` 기준, Java에서는 `LocalDateTime`/`ZonedDateTime` 사용.
+- 테스트는 **실제 외부 API를 호출하지 않는다.** 실제 응답을 저장한 `src/test/resources/fixtures/**.json`과 `MockRestServiceServer`(또는 Mockito)로 테스트한다.
+
+### 프론트엔드 (Vue 3 · Vite · JavaScript)
+- `<script setup>` Composition API, 상태는 Pinia, HTTP는 axios(`src/api/`에 모음), 라우팅은 vue-router.
+- 컴포넌트 파일명 `PascalCase.vue`, 페이지는 `src/views/XxxView.vue`.
+- 모바일 우선 반응형. 별도 UI 라이브러리 없이 CSS로 시작한다. (도입 시 질문으로 남길 것)
+- JSP 사용 금지.
+
+## 명령어 (Windows PowerShell 기준)
+| 목적 | 명령어 |
+|---|---|
+| DB 실행 | `docker compose up -d` (프로젝트 루트) |
+| 백엔드 실행 | `cd backend; .\mvnw spring-boot:run` |
+| 백엔드 테스트 (전체) | `cd backend; .\mvnw test` |
+| 백엔드 테스트 (일부) | `cd backend; .\mvnw test -Dtest=클래스명*` |
+| 프론트 설치 | `cd frontend; npm install` |
+| 프론트 개발 서버 | `cd frontend; npm run dev` (`/api` → `localhost:8080` 프록시) |
+| 프론트 테스트 | `cd frontend; npm run test` |
+| 프론트 빌드 | `cd frontend; npm run build` |
